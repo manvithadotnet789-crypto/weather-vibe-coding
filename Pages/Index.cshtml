@@ -1,0 +1,45 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Weather Viewer";
+}
+
+<h1>Dallas Historical Weather</h1>
+
+<p>
+    This page reads dates from <code>dates.txt</code>, fetches historical weather from Open-Meteo, caches JSON files under <code>weather-data</code>, and displays results.
+</p>
+
+<div class="controls">
+    <label>
+        Filter: Min temp ≥
+        <input id="minTempFilter" type="number" step="0.1" placeholder="e.g., 10" />
+        °C
+    </label>
+
+    <button id="refreshBtn" type="button">Refresh</button>
+</div>
+
+<div id="status" class="status"></div>
+
+<table id="weatherTable" class="table" aria-describedby="status">
+    <thead>
+        <tr>
+            <th><button class="sort" data-sort="date" type="button">Date</button></th>
+            <th><button class="sort" data-sort="min" type="button">Min Temp (°C)</button></th>
+            <th><button class="sort" data-sort="max" type="button">Max Temp (°C)</button></th>
+            <th><button class="sort" data-sort="precip" type="button">Precip (mm)</button></th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<details id="details" class="details" hidden>
+    <summary>Selected row details</summary>
+    <pre id="detailsPre"></pre>
+</details>
+
+@section Scripts {
+    <script src="~/js/app.js"></script>
+}

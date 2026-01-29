@@ -1,0 +1,11 @@
+body { font-family: system-ui, sans-serif; margin: 0; padding: 0; }
+.container { padding: 24px; max-width: 1000px; margin: 0 auto; }
+.table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.table th, .table td { border: 1px solid #ddd; padding: 8px; vertical-align: top; }
+.table th { text-align: left; }
+.status { margin-top: 12px; min-height: 1.2em; }
+.controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+button.sort { background: transparent; border: none; padding: 0; cursor: pointer; text-decoration: underline; font: inherit; }
+.details { margin-top: 16px; }
+.error { color: #b00020; }
+.loading { opacity: 0.8; }
